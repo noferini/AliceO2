@@ -25,11 +25,11 @@ namespace o2::aod
 {
 namespace tofmult
 {
-  // Molteplicità per BC, quantizzata in uint16_t
-  DECLARE_SOA_COLUMN(TofMultPerBC, tofMultPerBC, std::vector<uint16_t>);
-  // Frazione di accettanza per Orbit, quantizzata in uint16_t (range [0,1] → [0,65535])
-  DECLARE_SOA_COLUMN(TofAcceptPerOrbit, tofAcceptPerOrbit, std::vector<uint16_t>);
-}
+// Molteplicità per BC, quantizzata in uint16_t
+DECLARE_SOA_COLUMN(TofMultPerBC, tofMultPerBC, std::vector<uint16_t>);
+// Frazione di accettanza per Orbit, quantizzata in uint16_t (range [0,1] → [0,65535])
+DECLARE_SOA_COLUMN(TofAcceptPerOrbit, tofAcceptPerOrbit, std::vector<uint16_t>);
+} // namespace tofmult
 
 // Tabella 1: molteplicità per BC
 DECLARE_SOA_TABLE(TOFMultPerBC, "AOD", "TOFMULTBC",
@@ -38,5 +38,5 @@ DECLARE_SOA_TABLE(TOFMultPerBC, "AOD", "TOFMULTBC",
 // Tabella 2: accettanza per Orbit
 DECLARE_SOA_TABLE(TOFAcceptPerOrbit, "AOD", "TOFACCORB",
                   tofmult::TofAcceptPerOrbit);
-}
+} // namespace o2::aod
 #endif

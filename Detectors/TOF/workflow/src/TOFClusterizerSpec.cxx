@@ -218,12 +218,12 @@ class TOFDPLClustererTask
 
       // counts active channels withing readout window
       int nactivech = 0;
-      for(int ch=0; ch < o2::tof::Geo::NCHANNELS; ch++) {
+      for (int ch = 0; ch < o2::tof::Geo::NCHANNELS; ch++) {
         bool isProbOrError = mCalibApi->isOff(ch) ||          // if channel off
                              mCalibApi->isChannelError(ch) || // if channel in error
                              mCalibApi->isNoisy(ch) ||        // if channel noisy
                              mCalibApi->isProblematic(ch);    // if channel off due to calibration issues
-        if(! isProbOrError){
+        if (!isProbOrError) {
           nactivech++;
         }
       }

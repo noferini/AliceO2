@@ -2108,18 +2108,18 @@ void AODProducerWorkflowDPL::run(ProcessingContext& pc)
   std::vector<uint16_t> multQuantized, acceptQuantized;
   multQuantized.reserve(multVec.size());
   acceptQuantized.reserve(multVec.size());
-  for(int bc = 0; bc < multVec.size(); bc++){
+  for (int bc = 0; bc < multVec.size(); bc++) {
     const auto& v = multVec[bc];
     int orbit = bc / o2::constants::lhc::LHCMaxBunches;
     bool keepfullorbit = (orbit % 16 == 8);
-    if(keepfullorbit || v > 2){ // filter low hit multiplicity but one orbit over 16
+    if (keepfullorbit || v > 2) { // filter low hit multiplicity but one orbit over 16
       multQuantized.push_back(static_cast<uint16_t>(v));
     } else {
       multQuantized.push_back(static_cast<uint16_t>(0));
     }
   }
   for (const float& v : effInRow) {
-    acceptQuantized.push_back(static_cast<uint16_t>(v*65536));
+    acceptQuantized.push_back(static_cast<uint16_t>(v * 65536));
   }
 
   tofMultPerBCCursor(multQuantized);
